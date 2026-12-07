@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比尾巴 · 互动课件（一年级上册）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#2f8a6a;--green-d:#1d5e47;--pink:#e48aa3;--pink-l:#fdeef2;--paper:#f2f8f4;--ink:#2b3a33;--ink2:#4f6b5f;--gold:#f6c453}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);
+  background:#bfe0f2 url("assets/bg-classroom.webp") center/cover fixed no-repeat}
+.deck{max-width:980px;margin:0 auto;padding:14px 14px 90px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.badge{background:#1d5e47;color:#fff;border:2px solid var(--gold);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.unit{color:#fff;background:rgba(29,94,71,.85);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+.slide{display:none;position:relative;background-color:#fffdf7;border:3px solid #bfe3d2;border-radius:22px;
+  padding:22px 22px 18px;box-shadow:0 6px 20px rgba(29,94,71,.15);
+  background-image:linear-gradient(180deg,rgba(253,253,247,.90),rgba(253,253,247,.94)),url("assets/bg-pattern.webp");
+  background-size:cover;background-position:center}
+.slide.bg-class{background-image:linear-gradient(180deg,rgba(253,253,247,.87),rgba(253,253,247,.93)),url("assets/bg-classroom.webp")}
+.slide.bg-lib{background-image:linear-gradient(180deg,rgba(253,253,247,.88),rgba(253,253,247,.93)),url("assets/bg-library.webp")}
+.slide.bg-cover{background-image:linear-gradient(180deg,rgba(253,253,247,.86) 0%,rgba(253,253,247,.62) 34%,rgba(253,253,247,.06) 62%,rgba(253,253,247,0) 78%),url("assets/bg-cover.webp")}
+.slide.active{display:block}
+.slide::before{content:"";position:absolute;top:8px;left:12px;width:64px;height:28px;opacity:.55;pointer-events:none;z-index:2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='44' viewBox='0 0 76 44'%3E%3Cpath d='M14 4l2.6 7.4L24 14l-7.4 2.6L14 24l-2.6-7.4L4 14l7.4-2.6z' fill='%23f6c453'/%3E%3Cpath d='M40 16l1.8 5.2L47 23l-5.2 1.8L40 30l-1.8-5.2L33 23l5.2-1.8z' fill='%23e48aa3'/%3E%3Cpath d='M62 6l1.8 5.2L69 13l-5.2 1.8L62 20l-1.8-5.2L55 13l5.2-1.8z' fill='%232f8a6a'/%3E%3C/svg%3E") center/contain no-repeat}
+.slide-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.deco-head{width:54px;height:54px;object-fit:cover;border-radius:50%;border:2.5px solid #fff;background:#fff;
+  box-shadow:0 3px 10px rgba(60,45,20,.20);flex:none;pointer-events:none}
+.deco-head.tilt-a{transform:rotate(-5deg)}
+.deco-head.tilt-b{transform:rotate(5deg)}
+.deco-float{position:absolute;z-index:3;pointer-events:none;object-fit:cover;background:#fff;
+  border:3px solid #fff;box-shadow:0 8px 20px rgba(60,90,130,.28);animation:bob 3.8s ease-in-out infinite}
+.float-tl{top:4%;left:3%;width:clamp(84px,13%,148px);aspect-ratio:1;border-radius:50%;--r:-7deg}
+.float-tr{top:4%;right:3%;width:clamp(96px,15%,168px);aspect-ratio:1;border-radius:50%;--r:6deg;animation-delay:.7s}
+.float-br{bottom:3.5%;right:2.6%;width:clamp(80px,11%,118px);aspect-ratio:1;border-radius:50%;--r:5deg;animation-delay:1.2s}
+@keyframes bob{0%,100%{transform:rotate(var(--r,0deg)) translateY(0)}50%{transform:rotate(var(--r,0deg)) translateY(-7px)}}
+.tag{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700}
+h1{font-size:56px;line-height:1.15;color:var(--green-d);text-align:center}
+h2{font-size:30px;color:var(--green-d);margin:8px 0 12px}
+h3{font-size:22px;color:var(--green-d);margin:10px 0 6px}
+p,li{font-size:19px;line-height:1.75}
+.py{font-size:15px;color:#b0556f}
+.note{margin-top:14px;background:#eef7f1;border-left:6px solid var(--green);border-radius:10px;padding:10px 14px;font-size:17px;color:var(--ink2)}
+.cap{font-size:15px;color:#7a8a80;text-align:center;margin-top:6px}
+.pic{width:100%;border-radius:16px;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.15);display:block}
+.pic-sm{width:100%;max-height:240px;object-fit:cover;border-radius:16px;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.15);display:block}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.chip{background:var(--pink-l);border:2px solid var(--pink);color:#8a2a4d;border-radius:999px;padding:6px 16px;font-size:17px;font-weight:700}
+.btn{font:inherit;font-size:19px;font-weight:700;background:#fff;border:3px solid var(--green);color:var(--green-d);border-radius:14px;padding:10px 20px;cursor:pointer}
+.btn:active{transform:scale(.96)}
+.btn.solid{background:var(--green);color:#fff}
+.btn.wrong{border-color:#d33;background:#ffe9e9;color:#a00}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}h1{font-size:44px}h2{font-size:25px}}
+.poem{text-align:center}
+.poem .line{font-size:28px;line-height:2;letter-spacing:.04em;cursor:pointer;border-radius:12px;padding:2px 8px}
+.poem .line:hover{background:#fdeef2}
+.poem .line .py{display:block;font-size:16px}
+.poem .line.on{background:#fdeef2}
+.wordnote{background:#fff3d6;border:2px dashed var(--gold);border-radius:12px;padding:10px 14px;min-height:56px;font-size:19px;margin-top:10px}
+.wordnote b{color:#8a5a00}
+.step{display:none}
+.step.show{display:block}
+.step-bar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.step-count{font-size:16px;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fff;border:3px solid #bfe3d2;border-radius:16px;padding:12px 6px;text-align:center;cursor:pointer;min-height:120px}
+.card .zi{font-size:44px;line-height:1.1}
+.card .py2{font-size:15px;color:#b0556f}
+.card .detail{display:none;font-size:15px;line-height:1.5;color:var(--ink2);margin-top:6px}
+.card.open{background:#fdeef2;border-color:var(--pink)}
+.card.open .detail{display:block}
+.write-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wcard{background:#fff;border:3px solid #bfe3d2;border-radius:16px;padding:14px;text-align:center;cursor:pointer}
+.wcard .zi{font-size:52px}
+.wcard .tip{display:none;font-size:16px;color:var(--ink2);margin-top:8px;text-align:left}
+.wcard.open{background:#eef7f1}
+.wcard.open .tip{display:block}
+.recite{text-align:center;font-size:28px;line-height:2.1}
+.recite .blank{display:inline-block;min-width:70px;border-bottom:3px dashed var(--pink);color:transparent;cursor:pointer;border-radius:8px;padding:0 6px}
+.recite .blank.show{color:var(--green-d);border-bottom:3px solid var(--green)}
+.recite .py2{display:block;font-size:15px;color:#b0556f}
+.ctrl{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:2px solid #bfe3d2;padding:10px 14px;display:flex;align-items:center;gap:12px;justify-content:center;z-index:10}
+.ctrl .nav{font-size:26px;width:48px;height:48px;border-radius:50%;border:3px solid var(--green);background:#fff;color:var(--green-d);cursor:pointer}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:12px;height:12px;border-radius:50%;background:#cfe3d8;border:none;cursor:pointer}
+.dot.on{background:var(--green)}
+.pageno{font-size:16px;color:var(--ink2);white-space:nowrap}
+.quiz-q{font-size:22px;font-weight:700;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px;border-radius:14px;border:3px solid #bfe3d2;background:#fff;font:inherit;font-size:19px;cursor:pointer}
+.opt.right{border-color:var(--green);background:#e2f5e9}
+.opt.wrong{border-color:#d33;background:#ffe9e9}
+.poll{display:grid;gap:10px;margin-top:10px}
+.poll-opt{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #bfe3d2;border-radius:12px;padding:10px 14px;text-align:left;font:inherit;font-size:19px;width:100%;cursor:pointer}
+.poll-opt .bar-wrap{flex:1;height:12px;background:#efe7d3;border-radius:99px;overflow:hidden}
+.poll-opt .bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink));border-radius:99px;transition:width .7s}
+.poll-opt .cnt{font-weight:700;color:#8a2a4d;min-width:56px;text-align:right}
+.poll-opt.picked{border-color:var(--pink);background:#fdf1ec}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mitem{background:#fff;border:3px solid #bfe3d2;border-radius:14px;padding:12px;font:inherit;font-size:19px;cursor:pointer;text-align:left;width:100%}
+.mitem.sel{border-color:var(--gold);background:#fff3d6}
+.mitem.done{border-color:var(--green);background:#e2f5e9}
+.mitem .py{display:block;font-size:15px;color:#b0556f}
+.msay{display:none;background:#fff3d6;border:2px dashed var(--gold);border-radius:12px;padding:10px 14px;font-size:19px;margin-top:8px}
+.msay.on{display:block}
+.train{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.car{background:#fff;border:3px solid #bfe3d2;border-radius:14px;padding:10px 14px;font:inherit;font-size:22px;cursor:pointer}
+.car.read{background:#e2f5e9;border-color:var(--green)}
+.sortbtn{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px;border-radius:14px;border:3px solid #bfe3d2;background:#fff;font:inherit;font-size:19px;cursor:pointer}
+.sortbtn.ok{border-color:var(--green);background:#e2f5e9}
+.sortbtn.no{border-color:#d33;background:#ffe9e9}
+.score{font-size:20px;font-weight:700;color:var(--green-d);text-align:center;min-height:30px}
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="topbar"><span class="unit">一年级上册 · 第六单元 · 课文 6</span><span class="badge">统编版 · 河南适用</span></div>
+<section class="slide bg-cover">
+<img class="deco-float float-tl" src="assets/sticker-fox.webp" alt="" />
+<img class="deco-float float-tr" src="assets/sticker-panda.webp" alt="" />
+<img class="pic" src="assets/bisai.jpg" alt="六只小动物排成一排，背对着我们亮出尾巴：猴子的尾巴长，兔子的尾巴短，松鼠的尾巴像一把伞，公鸡的尾巴弯，鸭子的尾巴扁，孔雀的尾巴最好看。">
+<p class="cap">画面说明：六只小动物排成一排，背对着我们亮出尾巴：猴子的尾巴长，兔子的尾巴短，松鼠的尾巴像一把伞，公鸡的尾巴弯，鸭子的尾巴扁，孔雀的尾巴最好看。</p>
+<p style="text-align:center;margin-top:10px"><span class="tag">一年级上册 · 第六单元 · 课文 6</span></p>
+<h1>比 尾 巴</h1>
+<p style="text-align:center;font-size:20px;color:var(--ink2)">bǐ wěi ba · 程宏明</p>
+<div class="chips"><span class="chip">认识 11 个生字</span><span class="chip">会写 4 个字</span><span class="chip">背诵课文</span></div>
+<p style="text-align:center">森林里要开“比尾巴”大会啦！六只小动物都来了，谁的尾巴最特别？我们一起去比一比。</p>
+<p style="text-align:center;margin-top:12px"><button class="btn" onclick="showNote('coverLine','猴子的尾巴长。')">谁的尾巴长？</button><button class="btn" onclick="showNote('coverLine','兔子的尾巴短。')">谁的尾巴短？</button><button class="btn" onclick="showNote('coverLine','松鼠的尾巴好像一把伞。')">谁的尾巴好像一把伞？</button><button class="btn" onclick="showNote('coverLine','孔雀的尾巴最好看。')">谁的尾巴最好看？</button></p><div class="wordnote" id="coverLine">点一点季节，看看它在课文里说了什么。</div>
+<div class="note">老师先问：图上有谁？它们的尾巴一样吗？再说：今天我们就去比尾巴大会上看一看。</div>
+</section>
+<section class="slide bg-class">
+<div class="slide-head"><span class="tag">读一读 · 读准字音</span><img class="deco-head tilt-b" src="assets/sticker-owl.webp" alt="" /></div>
+<h2>先读准，再读课文</h2>
+<div class="grid2"><div>
+<h3>认读（点一点，听老师读）</h3>
+<p><button class="btn" onclick="this.classList.toggle('solid')">谁的尾巴长？ · shuí de wěi ba cháng?</button></p><p><button class="btn" onclick="this.classList.toggle('solid')">谁的尾巴短？ · shuí de wěi ba duǎn?</button></p><p><button class="btn" onclick="this.classList.toggle('solid')">谁的尾巴好像一把伞？ · shuí de wěi ba hǎo xiàng yì bǎ sǎn?</button></p><p><button class="btn" onclick="this.classList.toggle('solid')">谁的尾巴弯？ · shuí de wěi ba wān?</button></p><p><button class="btn" onclick="this.classList.toggle('solid')">谁的尾巴扁？ · shuí de wěi ba biǎn?</button></p><p><button class="btn" onclick="this.classList.toggle('solid')">谁的尾巴最好看？ · shuí de wěi ba zuì hǎo kàn?</button></p>
+<h3>小提醒（点一点）</h3><button class="btn" onclick="toggleEl('readTip')">点我看提醒</button><p id="readTip" style="display:none;margin-top:8px">“谁”读 shuí；“长”在这里读 cháng；“扁”读 biǎn；“伞”读 sǎn。</p>
+</div>
+<div>
+<img class="pic-sm" src="assets/changduan.jpg" alt="猴子倒挂在树枝上，长尾巴垂下来；松鼠的大尾巴蓬松松的，像一把伞；小白兔的尾巴短短的、圆圆的。">
+<p class="cap">画面说明：猴子倒挂在树枝上，长尾巴垂下来；松鼠的大尾巴蓬松松的，像一把伞；小白兔的尾巴短短的、圆圆的。</p>
+</div></div>
+<div class="note">会写字：长、比、巴、把，写字那一页再仔细学。认读以课本识字表为准。</div>
+</section>
+<section class="slide">
+<div class="slide-head"><span class="tag">一 · 读课文</span><img class="deco-head tilt-a" src="assets/sticker-books.webp" alt="" /></div>
+<h2>比尾巴（一）——点一句，读一句</h2>
+<div class="grid2"><div class="poem">
+<p class="line" onclick="this.classList.toggle('on')">谁的尾巴长？<span class="py">shuí de wěi ba cháng?</span></p><p class="line" onclick="this.classList.toggle('on')">谁的尾巴短？<span class="py">shuí de wěi ba duǎn?</span></p><p class="line" onclick="this.classList.toggle('on')">谁的尾巴好像一把伞？<span class="py">shuí de wěi ba hǎo xiàng yì bǎ sǎn?</span></p><p class="line" onclick="this.classList.toggle('on')">猴子的尾巴长。<span class="py">hóu zi de wěi ba cháng.</span></p><p class="line" onclick="this.classList.toggle('on')">兔子的尾巴短。<span class="py">tù zi de wěi ba duǎn.</span></p><p class="line" onclick="this.classList.toggle('on')">松鼠的尾巴好像一把伞。<span class="py">sōng shǔ de wěi ba hǎo xiàng yì bǎ sǎn.</span></p>
+</div>
+<div>
+<img class="pic-sm" src="assets/changduan.jpg" alt="猴子倒挂在树枝上，长尾巴垂下来；松鼠的大尾巴蓬松松的，像一把伞；小白兔的尾巴短短的、圆圆的。">
+<p class="cap">画面说明：猴子倒挂在树枝上，长尾巴垂下来；松鼠的大尾巴蓬松松的，像一把伞；小白兔的尾巴短短的、圆圆的。</p>
+<div class="wordnote" id="wordNote">点词语看意思。</div>
+<p style="margin-top:10px"><button class="btn" onclick="showNote('wordNote','长：猴子的尾巴很长，垂下来能碰到树枝。')">长</button><button class="btn" onclick="showNote('wordNote','短：兔子的尾巴很短，只有小小的一团。')">短</button><button class="btn" onclick="showNote('wordNote','伞：下雨天撑开的伞。松鼠的尾巴蓬松松的，好像一把撑开的伞。')">伞</button></p>
+</div></div>
+<div class="note">先听老师读，再一句一句跟读。问句读得上扬一点，答句读得肯定一点。</div>
+</section>
+<section class="slide bg-lib" data-steps>
+<div class="slide-head"><span class="tag">一 · 读课文</span><img class="deco-head tilt-b" src="assets/sticker-panda.webp" alt="" /></div>
+<h2>比尾巴（二）——一个一个比</h2>
+<img class="pic-sm" src="assets/wanbian.jpg" alt="公鸡的尾巴弯弯的、五颜六色；白鸭子的尾巴扁扁的；孔雀开屏了，尾巴最好看。池塘边还有一间小草屋。">
+<p class="cap">画面说明：公鸡的尾巴弯弯的、五颜六色；白鸭子的尾巴扁扁的；孔雀开屏了，尾巴最好看。池塘边还有一间小草屋。</p>
+<div class="step"><h3>弯</h3><p style="font-size:24px">谁的尾巴弯？公鸡的尾巴弯。</p><p class="py">gōng jī de wěi ba wān.</p><p>公鸡的尾巴弯弯的，像一把彩色的大扇子。</p></div><div class="step"><h3>扁</h3><p style="font-size:24px">谁的尾巴扁？鸭子的尾巴扁。</p><p class="py">yā zi de wěi ba biǎn.</p><p>鸭子的尾巴扁扁的，像一把小扇子。</p></div><div class="step"><h3>最好看</h3><p style="font-size:24px">谁的尾巴最好看？孔雀的尾巴最好看。</p><p class="py">kǒng què de wěi ba zuì hǎo kàn.</p><p>孔雀开屏了，尾巴上长满了亮闪闪的“眼睛”，最好看！</p></div>
+<div class="step-bar"><button class="btn solid" data-step-btn>点我出现 →</button><span class="step-count" data-step-count></span></div>
+<div class="note">点一次出现一个动物，读完再点下一个。读到“最好看”时，可以张开手臂学孔雀开屏。</div>
+</section>
+<section class="slide bg-class" data-match>
+<div class="slide-head"><span class="tag">二 · 玩一玩</span><img class="deco-head tilt-a" src="assets/sticker-fox.webp" alt="" /></div>
+<h2>连一连：问句 → 动物</h2>
+<div class="match"><div><button type="button" class="mitem" data-side="l" data-id="hou">谁的尾巴长？<span class="py">shuí de wěi ba cháng?</span></button><button type="button" class="mitem" data-side="l" data-id="tu">谁的尾巴短？<span class="py">shuí de wěi ba duǎn?</span></button><button type="button" class="mitem" data-side="l" data-id="song">谁的尾巴好像一把伞？<span class="py">shuí de wěi ba hǎo xiàng yì bǎ sǎn?</span></button><button type="button" class="mitem" data-side="l" data-id="ji">谁的尾巴弯？<span class="py">shuí de wěi ba wān?</span></button><button type="button" class="mitem" data-side="l" data-id="ya">谁的尾巴扁？<span class="py">shuí de wěi ba biǎn?</span></button><button type="button" class="mitem" data-side="l" data-id="que">谁的尾巴最好看？<span class="py">shuí de wěi ba zuì hǎo kàn?</span></button></div><div><button type="button" class="mitem" data-side="r" data-id="que">孔雀<span class="py">kǒng què</span></button><button type="button" class="mitem" data-side="r" data-id="tu">兔子<span class="py">tù zi</span></button><button type="button" class="mitem" data-side="r" data-id="ji">公鸡<span class="py">gōng jī</span></button><button type="button" class="mitem" data-side="r" data-id="song">松鼠<span class="py">sōng shǔ</span></button><button type="button" class="mitem" data-side="r" data-id="ya">鸭子<span class="py">yā zi</span></button><button type="button" class="mitem" data-side="r" data-id="hou">猴子<span class="py">hóu zi</span></button></div></div>
+<p class="score" data-match-score>点左边一个，再点右边一个，连对了出现课文里的句子。</p>
+<p class="msay" id="msay-hou">猴子的尾巴长。<span class="py">hóu zi de wěi ba cháng.</span></p><p class="msay" id="msay-tu">兔子的尾巴短。<span class="py">tù zi de wěi ba duǎn.</span></p><p class="msay" id="msay-song">松鼠的尾巴好像一把伞。<span class="py">sōng shǔ de wěi ba hǎo xiàng yì bǎ sǎn.</span></p><p class="msay" id="msay-ji">公鸡的尾巴弯。<span class="py">gōng jī de wěi ba wān.</span></p><p class="msay" id="msay-ya">鸭子的尾巴扁。<span class="py">yā zi de wěi ba biǎn.</span></p><p class="msay" id="msay-que">孔雀的尾巴最好看。<span class="py">kǒng què de wěi ba zuì hǎo kàn.</span></p>
+<img class="pic-sm" src="assets/bisai.jpg" alt="六只小动物排成一排，背对着我们亮出尾巴：猴子的尾巴长，兔子的尾巴短，松鼠的尾巴像一把伞，公鸡的尾巴弯，鸭子的尾巴扁，孔雀的尾巴最好看。">
+<p class="cap">画面说明：六只小动物排成一排，背对着我们亮出尾巴：猴子的尾巴长，兔子的尾巴短，松鼠的尾巴像一把伞，公鸡的尾巴弯，鸭子的尾巴扁，孔雀的尾巴最好看。</p>
+<div class="note">先点左边一个问句，再点右边一个动物，连对了就出现课文里的答句。连错了会抖一抖，再试一次。</div>
+</section>
+<section class="slide">
+<div class="slide-head"><span class="tag">三 · 生字卡</span><img class="deco-head tilt-b" src="assets/sticker-owl.webp" alt="" /></div>
+<h2>认一认：11 个生字（点卡片翻开）</h2>
+<div class="cards"><div class="card" onclick="this.classList.toggle('open')"><div class="zi">比</div><div class="py2">bǐ</div><div class="detail">比 · 4画<br>比尾巴、比赛</div></div><div class="card" onclick="this.classList.toggle('open')"><div class="zi">尾</div><div class="py2">wěi</div><div class="detail">尸 · 7画<br>尾巴、鱼尾</div></div><div class="card" onclick="this.classList.toggle('open')"><div class="zi">巴</div><div class="py2">bā</div><div class="detail">巴 · 4画<br>尾巴、嘴巴</div></div><div class="card" onclick="this.classList.toggle('open')"><div class="zi">谁</div><div class="py2">shuí</div><div class="detail">讠 · 10画<br>谁的、是谁</div></div><div class="card" onclick="this.classList.toggle('open')"><div class="zi">长</div><div class="py2">cháng</div><div class="detail">长 · 4画<br>长短、很长</div></div><div class="card" onclick="this.classList.toggle('open')"><div class="zi">短</div><div class="py2">duǎn</div><div class="detail">矢 · 12画<br>长短、短短</div></div><div class="card" onclick="this.classList.toggle('open')"><div class="zi">把</div><div class="py2">bǎ</div><div class="detail">扌 · 7画<br>一把伞、把手</div></div><div class="card" onclick="this.classList.toggle('open')"><div class="zi">伞</div><div class="py2">sǎn</div><div class="detail">人 · 6画<br>雨伞、一把伞</div></div><div class="card" onclick="this.classList.toggle('open')"><div class="zi">兔</div><div class="py2">tù</div><div class="detail">⺈ · 8画<br>兔子、小白兔</div></div><div class="card" onclick="this.classList.toggle('open')"><div class="zi">最</div><div class="py2">zuì</div><div class="detail">日 · 12画<br>最好看、最大</div></div><div class="card" onclick="this.classList.toggle('open')"><div class="zi">公</div><div class="py2">gōng</div><div class="detail">八 · 4画<br>公鸡、公园</div></div></div>
+<img class="pic-sm" src="assets/bisai.jpg" alt="六只小动物排成一排，背对着我们亮出尾巴：猴子的尾巴长，兔子的尾巴短，松鼠的尾巴像一把伞，公鸡的尾巴弯，鸭子的尾巴扁，孔雀的尾巴最好看。">
+<p class="cap">画面说明：六只小动物排成一排，背对着我们亮出尾巴：猴子的尾巴长，兔子的尾巴短，松鼠的尾巴像一把伞，公鸡的尾巴弯，鸭子的尾巴扁，孔雀的尾巴最好看。</p>
+<div class="note">“长”在课文里读 cháng。十一个生字可以连起来读：比、尾、巴、谁、长、短、把、伞、兔、最、公。</div>
+</section>
+<section class="slide bg-lib">
+<div class="slide-head"><span class="tag">三 · 字的故事</span><img class="deco-head tilt-a" src="assets/sticker-books.webp" alt="" /></div>
+<h2>比、伞——点一点，看字是怎么来的</h2>
+<div class="grid2"><div>
+<img class="pic-sm" src="assets/changduan.jpg" alt="猴子倒挂在树枝上，长尾巴垂下来；松鼠的大尾巴蓬松松的，像一把伞；小白兔的尾巴短短的、圆圆的。">
+<p class="cap">画面说明：猴子倒挂在树枝上，长尾巴垂下来；松鼠的大尾巴蓬松松的，像一把伞；小白兔的尾巴短短的、圆圆的。</p>
+</div>
+<div>
+<p><button class="btn" onclick="toggleEl('story-0')">比</button> <button class="btn" onclick="toggleEl('story-1')">伞</button> </p>
+<p id="story-0" style="display:none;margin-top:10px"><b>比：</b>像两个人一前一后紧挨着站，比一比谁高。（帮助记字的说法）</p><p id="story-1" style="display:none;margin-top:10px"><b>伞：</b>就像一把撑开的伞：上面是伞面，中间是伞骨，下面是伞柄。</p>
+</div></div>
+<div class="note">这是帮助记字的说法，不是文字学的严格考证。逐个点开讲，不要一次全给。</div>
+</section>
+<section class="slide bg-class" data-collect>
+<div class="slide-head"><span class="tag">三 · 识字游戏</span><img class="deco-head tilt-b" src="assets/sticker-panda.webp" alt="" /></div>
+<h2>比尾巴大会：读对一个，收集一个</h2>
+<div class="train"><button type="button" class="car" data-citem>比<span class="py" style="display:block">bǐ</span></button><button type="button" class="car" data-citem>尾<span class="py" style="display:block">wěi</span></button><button type="button" class="car" data-citem>巴<span class="py" style="display:block">bā</span></button><button type="button" class="car" data-citem>谁<span class="py" style="display:block">shuí</span></button><button type="button" class="car" data-citem>长<span class="py" style="display:block">cháng</span></button><button type="button" class="car" data-citem>短<span class="py" style="display:block">duǎn</span></button><button type="button" class="car" data-citem>把<span class="py" style="display:block">bǎ</span></button><button type="button" class="car" data-citem>伞<span class="py" style="display:block">sǎn</span></button><button type="button" class="car" data-citem>兔<span class="py" style="display:block">tù</span></button><button type="button" class="car" data-citem>最<span class="py" style="display:block">zuì</span></button><button type="button" class="car" data-citem>公<span class="py" style="display:block">gōng</span></button></div>
+<p class="score" data-collect-score>已收集 0 / 11</p>
+<p style="text-align:center"><button type="button" class="btn" data-collect-reset>重新收集</button></p>
+<img class="pic-sm" src="assets/bisai.jpg" alt="六只小动物排成一排，背对着我们亮出尾巴：猴子的尾巴长，兔子的尾巴短，松鼠的尾巴像一把伞，公鸡的尾巴弯，鸭子的尾巴扁，孔雀的尾巴最好看。">
+<p class="cap">画面说明：六只小动物排成一排，背对着我们亮出尾巴：猴子的尾巴长，兔子的尾巴短，松鼠的尾巴像一把伞，公鸡的尾巴弯，鸭子的尾巴扁，孔雀的尾巴最好看。</p>
+<div class="note">比尾巴大会开起来：老师指一个，孩子读对了就点它，读对 11 个，比尾巴大会就圆满啦！点“重新收集”可以再玩一次。</div>
+</section>
+<section class="slide">
+<div class="slide-head"><span class="tag">三 · 写字</span><img class="deco-head tilt-a" src="assets/sticker-fox.webp" alt="" /></div>
+<h2>写一写：长　比　巴　把（点卡片看笔顺提醒）</h2>
+<div class="write-grid"><div class="wcard" onclick="this.classList.toggle('open')"><div class="zi">长</div><div class="py2">cháng · 长 · 4画</div><div class="tip">4画：撇、横、竖提、捺。撇要写得舒展，捺要托住，写得长长的。</div></div><div class="wcard" onclick="this.classList.toggle('open')"><div class="zi">比</div><div class="py2">bǐ · 比 · 4画</div><div class="tip">4画：横、竖提、撇、竖弯钩。左边的“匕”短，右边的“匕”长。</div></div><div class="wcard" onclick="this.classList.toggle('open')"><div class="zi">巴</div><div class="py2">bā · 巴 · 4画</div><div class="tip">4画：横折、横、竖弯钩、竖。最后一笔竖写在中间。</div></div><div class="wcard" onclick="this.classList.toggle('open')"><div class="zi">把</div><div class="py2">bǎ · 扌 · 7画</div><div class="tip">7画：横、竖钩、提、横折钩、竖、横折、竖弯钩。提手旁写窄，右边的“巴”写宽。</div></div></div>
+<img class="pic-sm" src="assets/wanbian.jpg" alt="公鸡的尾巴弯弯的、五颜六色；白鸭子的尾巴扁扁的；孔雀开屏了，尾巴最好看。池塘边还有一间小草屋。">
+<p class="cap">画面说明：公鸡的尾巴弯弯的、五颜六色；白鸭子的尾巴扁扁的；孔雀开屏了，尾巴最好看。池塘边还有一间小草屋。</p>
+<div class="note">写字提醒：先看笔顺提醒，再在田字格里写。写完互相看一看：谁的“长”最舒展？</div>
+</section>
+<section class="slide bg-lib">
+<div class="slide-head"><span class="tag">四 · 课后第 1 题</span><img class="deco-head tilt-b" src="assets/sticker-owl.webp" alt="" /></div>
+<h2>背一背：点一点，挖空的地方就出来了</h2>
+<div class="recite">
+<p><span class="py2">shuí de wěi ba cháng? hóu zi de wěi ba cháng.</span>谁的尾巴长？<span class="blank" onclick="this.classList.toggle('show')">猴子</span>的尾巴长。</p>
+<p><span class="py2">shuí de wěi ba duǎn? tù zi de wěi ba duǎn.</span>谁的尾巴短？<span class="blank" onclick="this.classList.toggle('show')">兔子</span>的尾巴短。</p>
+<p><span class="py2">shuí de wěi ba hǎo xiàng yì bǎ sǎn? sōng shǔ de wěi ba hǎo xiàng yì bǎ sǎn.</span>谁的尾巴好像一把伞？<span class="blank" onclick="this.classList.toggle('show')">松鼠</span>的尾巴好像一把伞。</p>
+<p><span class="py2">shuí de wěi ba wān? gōng jī de wěi ba wān.</span>谁的尾巴弯？<span class="blank" onclick="this.classList.toggle('show')">公鸡</span>的尾巴弯。</p>
+<p><span class="py2">shuí de wěi ba biǎn? yā zi de wěi ba biǎn.</span>谁的尾巴扁？<span class="blank" onclick="this.classList.toggle('show')">鸭子</span>的尾巴扁。</p>
+<p><span class="py2">shuí de wěi ba zuì hǎo kàn? kǒng què de wěi ba zuì hǎo kàn.</span>谁的尾巴最好看？<span class="blank" onclick="this.classList.toggle('show')">孔雀</span>的尾巴最好看。</p>
+</div>
+<p style="text-align:center;margin-top:10px"><button class="btn solid" onclick="document.querySelectorAll('.blank').forEach(function(b){b.classList.add('show')})">全部显示</button>
+<button class="btn" onclick="document.querySelectorAll('.blank').forEach(function(b){b.classList.remove('show')})">再背一次</button></p>
+<img class="pic-sm" src="assets/changduan.jpg" alt="猴子倒挂在树枝上，长尾巴垂下来；松鼠的大尾巴蓬松松的，像一把伞；小白兔的尾巴短短的、圆圆的。">
+<p class="cap">画面说明：猴子倒挂在树枝上，长尾巴垂下来；松鼠的大尾巴蓬松松的，像一把伞；小白兔的尾巴短短的、圆圆的。</p>
+<div class="note">课后要求：朗读课文，背诵课文。先看着提示背，再点开核对，最后合上书自己背。</div>
+</section>
+<section class="slide bg-class">
+<div class="slide-head"><span class="tag">四 · 课后第 2 题</span><img class="deco-head tilt-a" src="assets/sticker-books.webp" alt="" /></div>
+<h2>照样子做问答游戏</h2>
+<p>点一个季节，看看可以这样说：</p><p><button type="button" class="btn" data-say="yangzi">样子最可爱（课本原例）</button> <button type="button" class="btn" data-say="bizi">鼻子最长（课堂拓展）</button> <button type="button" class="btn" data-say="bozi">脖子最长（课堂拓展）</button> <button type="button" class="btn" data-say="zuiba">嘴巴最大（课堂拓展）</button> </p>
+<div id="say-yangzi" style="display:none"><p>谁的样子最可爱？兔子的样子最可爱。<span class="py">shuí de yàng zi zuì kě ài? tù zi de yàng zi zuì kě ài.</span></p></div><div id="say-bizi" style="display:none"><p>谁的鼻子最长？大象的鼻子最长。<span class="py">shuí de bí zi zuì cháng? dà xiàng de bí zi zuì cháng.</span></p></div><div id="say-bozi" style="display:none"><p>谁的脖子最长？长颈鹿的脖子最长。<span class="py">shuí de bó zi zuì cháng? cháng jǐng lù de bó zi zuì cháng.</span></p></div><div id="say-zuiba" style="display:none"><p>谁的嘴巴最大？河马的嘴巴最大。<span class="py">shuí de zuǐ ba zuì dà? hé mǎ de zuǐ ba zuì dà.</span></p></div>
+<script>document.querySelectorAll("[data-say]").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("[id^=say-]").forEach(function(d){d.style.display="none"});document.getElementById("say-"+b.dataset.say).style.display="block";document.querySelectorAll("[data-say]").forEach(function(x){x.classList.remove("solid")});b.classList.add("solid")})});</script>
+<img class="pic-sm" src="assets/wanbian.jpg" alt="公鸡的尾巴弯弯的、五颜六色；白鸭子的尾巴扁扁的；孔雀开屏了，尾巴最好看。池塘边还有一间小草屋。">
+<p class="cap">画面说明：公鸡的尾巴弯弯的、五颜六色；白鸭子的尾巴扁扁的；孔雀开屏了，尾巴最好看。池塘边还有一间小草屋。</p>
+<h3>投票：你觉得谁的尾巴最好看？</h3><div class="poll"><button type="button" class="poll-opt" data-poll><span>猴子</span><span class="bar-wrap"><span class="bar"></span></span><span class="cnt">0 票</span></button><button type="button" class="poll-opt" data-poll><span>松鼠</span><span class="bar-wrap"><span class="bar"></span></span><span class="cnt">0 票</span></button><button type="button" class="poll-opt" data-poll><span>公鸡</span><span class="bar-wrap"><span class="bar"></span></span><span class="cnt">0 票</span></button><button type="button" class="poll-opt" data-poll><span>孔雀</span><span class="bar-wrap"><span class="bar"></span></span><span class="cnt">0 票</span></button></div><p class="hint">点一点投票，看看全班最喜欢哪个。</p>
+<div class="note">课后第 2 题：照样子做问答游戏。“谁的样子最可爱？兔子的样子最可爱。”是课本上的例子；其余三组是课堂拓展例句，句式与课本一致。</div>
+</section>
+<section class="slide bg-cover" data-sort>
+<img class="deco-float float-tr" src="assets/sticker-books.webp" alt="" />
+<div class="slide-head"><span class="tag">回顾</span><img class="deco-head tilt-b" src="assets/sticker-panda.webp" alt="" /></div>
+<h2>比尾巴——今天我们学了什么？</h2>
+<h3>排一排：按课文顺序点</h3>
+<button type="button" class="sortbtn" data-order="3">谁的尾巴好像一把伞？松鼠的尾巴好像一把伞。</button><button type="button" class="sortbtn" data-order="1">谁的尾巴长？猴子的尾巴长。</button><button type="button" class="sortbtn" data-order="6">谁的尾巴最好看？孔雀的尾巴最好看。</button><button type="button" class="sortbtn" data-order="2">谁的尾巴短？兔子的尾巴短。</button><button type="button" class="sortbtn" data-order="4">谁的尾巴弯？公鸡的尾巴弯。</button><button type="button" class="sortbtn" data-order="5">谁的尾巴扁？鸭子的尾巴扁。</button>
+<p class="score" data-sort-score>排对了 0 / 6</p>
+<p class="quiz-q">判一判：松鼠的尾巴好像一把伞。——这句话对吗？</p>
+<button class="opt" onclick="checkOpt(this,true,'quizMsg0','对啦！松鼠的尾巴好像一把伞。','再想想，读一读第一小节：松鼠的尾巴好像一把伞。')">对</button><button class="opt" onclick="checkOpt(this,false,'quizMsg0','对啦！松鼠的尾巴好像一把伞。','再想想，读一读第一小节：松鼠的尾巴好像一把伞。')">错</button>
+<p id="quizMsg0" style="min-height:28px;font-weight:700;color:var(--green)"></p>
+<p class="quiz-q">考一考：谁的尾巴弯？</p>
+<button class="opt" onclick="checkOpt(this,false,'quizMsg1','对啦！公鸡的尾巴弯。','再想想，读一读第二小节：公鸡的尾巴弯。')">A．鸭子</button><button class="opt" onclick="checkOpt(this,true,'quizMsg1','对啦！公鸡的尾巴弯。','再想想，读一读第二小节：公鸡的尾巴弯。')">B．公鸡</button><button class="opt" onclick="checkOpt(this,false,'quizMsg1','对啦！公鸡的尾巴弯。','再想想，读一读第二小节：公鸡的尾巴弯。')">C．孔雀</button>
+<p id="quizMsg1" style="min-height:28px;font-weight:700;color:var(--green)"></p>
+
+<img class="pic-sm" src="assets/bisai.jpg" alt="六只小动物排成一排，背对着我们亮出尾巴：猴子的尾巴长，兔子的尾巴短，松鼠的尾巴像一把伞，公鸡的尾巴弯，鸭子的尾巴扁，孔雀的尾巴最好看。">
+<p class="cap">画面说明：六只小动物排成一排，背对着我们亮出尾巴：猴子的尾巴长，兔子的尾巴短，松鼠的尾巴像一把伞，公鸡的尾巴弯，鸭子的尾巴扁，孔雀的尾巴最好看。</p>
+<div class="note">板书：比尾巴——长（猴子）、短（兔子）、像伞（松鼠）、弯（公鸡）、扁（鸭子）、最好看（孔雀）。课后找一找：我们身边还有哪些动物的尾巴很有特点？</div>
+</section>
+</div>
+<div class="ctrl">
+<button class="nav" id="prev" aria-label="上一页">‹</button>
+<div class="dots" id="dots"></div>
+<span class="pageno" id="pageno"></span>
+<button class="nav" id="next" aria-label="下一页">›</button>
+<button class="btn" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">全屏</button>
+</div>
+<script>
+var slides=document.querySelectorAll('.slide'),cur=0;
+var dots=document.getElementById('dots');
+slides.forEach(function(s,i){var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','第'+(i+1)+'页');d.onclick=function(){go(i)};dots.appendChild(d)});
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach(function(s,j){s.classList.toggle('active',j===cur)});document.querySelectorAll('.dot').forEach(function(d,j){d.classList.toggle('on',j===cur)});document.getElementById('pageno').textContent=(cur+1)+' / '+slides.length;window.scrollTo(0,0)}
+document.getElementById('prev').onclick=function(){go(cur-1)};
+document.getElementById('next').onclick=function(){go(cur+1)};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '){go(cur+1)}if(e.key==='ArrowLeft'){go(cur-1)}});
+go(0);
+function toggleEl(id){var el=document.getElementById(id);el.style.display=el.style.display==='block'?'none':'block'}
+function showNote(id,t){document.getElementById(id).innerHTML='<b>'+t+'</b>'}
+function checkOpt(btn,ok,msgId,msgOk,msgNo){var msg=document.getElementById(msgId);if(ok){btn.classList.add('right');msg.textContent=msgOk}else{btn.classList.add('wrong');msg.textContent=msgNo}}
+/* 分步呈现 */
+document.querySelectorAll('[data-steps]').forEach(function(slide){
+  var steps=Array.prototype.slice.call(slide.querySelectorAll('.step'));
+  var btn=slide.querySelector('[data-step-btn]');
+  var cnt=slide.querySelector('[data-step-count]');
+  var idx=0;steps.forEach(function(s){if(s.classList.contains('show'))idx++});
+  function draw(){cnt.textContent='已呈现 '+idx+' / '+steps.length;btn.textContent=idx>=steps.length?'已全部呈现 ✓':'点我出现 →';btn.disabled=idx>=steps.length;btn.style.opacity=idx>=steps.length?'.45':'1'}
+  btn.addEventListener('click',function(){if(idx<steps.length){steps[idx].classList.add('show');idx++;draw()}});
+  draw();
+});
+/* 投票 */
+document.querySelectorAll('.poll').forEach(function(poll){
+  var counts=[0,0,0,0];
+  poll.querySelectorAll('[data-poll]').forEach(function(btn,i){
+    btn.addEventListener('click',function(){
+      poll.querySelectorAll('[data-poll]').forEach(function(b){b.classList.remove('picked')});
+      btn.classList.add('picked');counts[i]++;
+      var sum=counts.reduce(function(a,b){return a+b},0);
+      poll.querySelectorAll('[data-poll]').forEach(function(b,j){
+        b.querySelector('.bar').style.width=(sum?Math.round(counts[j]/sum*100):0)+'%';
+        b.querySelector('.cnt').textContent=counts[j]+' 票';
+      });
+    });
+  });
+});
+/* 连一连 */
+document.querySelectorAll('[data-match]').forEach(function(box){
+  var sel=null,done=0,total=box.querySelectorAll('.mitem[data-side="l"]').length;
+  var score=box.querySelector('[data-match-score]');
+  box.addEventListener('click',function(e){
+    var it=e.target.closest('.mitem:not(.done)');if(!it)return;
+    var side=it.dataset.side;
+    if(!sel||sel.side===side){if(sel)sel.el.classList.remove('sel');sel={el:it,side:side};it.classList.add('sel');return}
+    var other=sel.el;other.classList.remove('sel');sel=null;
+    if(other.dataset.id!==it.dataset.id){it.classList.add('no');other.classList.add('no');setTimeout(function(){it.classList.remove('no');other.classList.remove('no')},450);return}
+    it.classList.add('done');other.classList.add('done');done++;
+    var say=document.getElementById('msay-'+it.dataset.id);if(say)say.classList.add('on');
+    score.textContent='连对了 '+done+' / '+total+(done===total?' —— 全部连对，太棒了！':'');
+  });
+});
+/* 收集游戏（开火车/钓鱼通用）：点一个记一个 */
+document.querySelectorAll('[data-collect]').forEach(function(box){
+  var n=0,total=box.querySelectorAll('[data-citem]').length;
+  var score=box.querySelector('[data-collect-score]');
+  box.addEventListener('click',function(e){
+    var it=e.target.closest('[data-citem]');if(!it||it.classList.contains('read'))return;
+    it.classList.add('read');n++;
+    score.textContent='已收集 '+n+' / '+total+(n===total?' —— 全部收集，通关！':'');
+  });
+  var reset=box.querySelector('[data-collect-reset]');
+  if(reset)reset.addEventListener('click',function(){n=0;box.querySelectorAll('[data-citem]').forEach(function(c){c.classList.remove('read')});score.textContent='已收集 0 / '+total});
+});
+/* 排序游戏：按正确顺序点 */
+document.querySelectorAll('[data-sort]').forEach(function(box){
+  var next=1,total=box.querySelectorAll('[data-order]').length;
+  var score=box.querySelector('[data-sort-score]');
+  box.addEventListener('click',function(e){
+    var it=e.target.closest('[data-order]');if(!it||it.classList.contains('ok'))return;
+    if(+it.dataset.order===next){it.classList.add('ok');next++;score.textContent='排对了 '+(next-1)+' / '+total+(next>total?' —— 顺序全对！':'')}
+    else{it.classList.add('no');setTimeout(function(){it.classList.remove('no')},450)}
+  });
+});
+</script>
+</body>
+</html>
